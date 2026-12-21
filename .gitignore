@@ -1,0 +1,5 @@
+# the course datasets are not part of this repository
+data/
+
+.ipynb_checkpoints/
+.venv/
