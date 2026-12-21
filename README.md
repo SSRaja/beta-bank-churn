@@ -10,7 +10,7 @@ A classification model that flags bank customers who are likely to leave. It is 
 - Of the 407 customers in the test set who left, the model finds 259 (recall 0.636). Of the 415 customers it flags, 259 left (precision 0.624).
 - 20.4% of customers left, so a model that always answers "stayed" is right 79.6% of the time. The final model's accuracy is 0.848, only 5.2 points better, which is why accuracy isn't the measure here.
 - Without handling the class imbalance, no model reached 0.59 on the validation set. Class weights, upsampling and downsampling all lifted the forest and the logistic regression. For the forest, moving the classification threshold did nearly as much as rebalancing.
-- Cross-validation on the 8,000 rows outside the test set gives a mean F1 of 0.608, so about 0.61 is a more careful expectation than the single test result.
+- Five-fold cross-validation on the 8,000 rows outside the test set gave a mean F1 of 0.608, below the single test result of 0.630.
 
 ![Precision and recall of the final model on the test set, with the chosen threshold marked](charts/14-precision-recall-curve-test-set.png)
 
@@ -36,6 +36,8 @@ Sections 1 to 4 and the conclusion are the project as submitted. Section 5 was a
 - a check that encoding the text columns before the split leaked nothing (an encoder fitted on the training rows alone gives identical columns);
 - five-fold cross-validation of the final settings;
 - the model comparison again with every candidate at its own best threshold (the same model wins).
+
+The charts use one common style, set in a cell after the imports. The numbers they show are unchanged.
 
 ## Limits
 
